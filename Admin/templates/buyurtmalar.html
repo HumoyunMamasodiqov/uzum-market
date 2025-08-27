@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Uzum Market — O‘zbekistondagi Internet-do'kon va Marketpleys" </title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        {% include 'adminnav.html' %}
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Navbar -->
+            {% include 'adminbars.html' %}
+            <!-- Main Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <!-- Statistics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Umumiy buyurtmalar</p>
+                                <p class="text-2xl font-bold text-gray-900">2,847</p>
+                                <p class="text-sm text-blue-600 mt-1">+47 yangi buyurtma</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-shopping-cart-line text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Faol buyurtmalar</p>
+                                <p class="text-2xl font-bold text-gray-900">1,234</p>
+                                <p class="text-sm text-orange-600 mt-1">43.4% jarayonda</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-time-line text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Yakunlangan buyurtmalar</p>
+                                <p class="text-2xl font-bold text-gray-900">1,613</p>
+                                <p class="text-sm text-green-600 mt-1">56.6% yakunlangan</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-check-line text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Filter Controls -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <div class="relative">
+                                <button
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center space-x-2 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="statusFilter">
+                                    <span>Barcha statuslar</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                                <div class="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10 hidden"
+                                    id="statusDropdown">
+                                    <div class="py-1">
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center space-x-2">
+                                            <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                                            <span>Yangi</span>
+                                        </button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center space-x-2">
+                                            <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                                            <span>Jarayonda</span>
+                                        </button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center space-x-2">
+                                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                                            <span>Yetkazilgan</span>
+                                        </button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center space-x-2">
+                                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                                            <span>Bekor qilingan</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <input type="date"
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent !rounded-button">
+                            </div>
+                            <div class="relative">
+                                <input type="text" placeholder="Buyurtma ID yoki mijoz nomi..."
+                                    class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-72 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <div
+                                    class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-search-line text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-download-line"></i>
+                                </div>
+                                <span>Eksport</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Orders Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 mb-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Buyurtma ID</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Mijoz</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Sana</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Summa</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Status</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                         {% for users in users %}
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4">
+                                        <div class="font-medium text-gray-900">#CUS-2024-001</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=40&height=40&seq=customer-1&orientation=squarish"
+                                                alt="Dilshod Umarov" class="w-10 h-10 rounded-full object-cover">
+                                            <div>
+                                                
+                                                <p class="font-medium text-gray-900">{{ users.username }}</p>
+                                                <p class="text-sm text-gray-500">{{ users.email }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">{{ users.date_joined|date:"d-m-Y H:i" }}</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">{{  users.is_active}}</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ users.orders.count }}</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg view-customer"
+                                                title="Tafsilotlar">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-eye-line"></i>
+                                                </div>
+                                            </button>
+                                            <button
+                                                class="p-2 text-green-600 hover:bg-green-50 rounded-lg edit-customer"
+                                                title="Tahrirlash">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-edit-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>   
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <p class="text-sm text-gray-700">
+                                <span class="font-medium">1</span> dan <span class="font-medium">8</span> gacha
+                                ko'rsatilmoqda, jami <span class="font-medium">2,847</span> ta
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-700">Sahifada:</span>
+                                <button
+                                    class="border border-gray-300 rounded px-3 py-1 text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="itemsPerPage">
+                                    <span>10</span>
+                                    <div class="inline-block w-4 h-4 ml-1">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50 !rounded-button whitespace-nowrap"
+                                disabled>
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-arrow-left-s-line"></i>
+                                </div>
+                            </button>
+                            <button
+                                class="px-3 py-2 bg-primary text-white rounded-lg text-sm !rounded-button whitespace-nowrap">1</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">2</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">3</button>
+                            <span class="px-2 text-gray-500">...</span>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">285</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-arrow-right-s-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <!-- Order Details Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="orderModal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-gray-900">Buyurtma tafsilotlari</h3>
+                        <button class="p-2 text-gray-400 hover:text-gray-600" id="closeModal">
+                            <div class="w-6 h-6 flex items-center justify-center">
+                                <i class="ri-close-line"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Buyurtma ma'lumotlari</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-600">Buyurtma ID:</p>
+                                    <p class="font-medium">#ORD-2024-001</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Sana:</p>
+                                    <p class="font-medium">2024-12-15</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Status:</p>
+                                    <span
+                                        class="inline-flex px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Yangi</span>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Umumiy summa:</p>
+                                    <p class="font-medium">2,450,000 so'm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Mijoz ma'lumotlari</h4>
+                            <div class="text-sm space-y-2">
+                                <p><span class="text-gray-600">Ism:</span> <span class="font-medium">Dilshod
+                                        Umarov</span></p>
+                                <p><span class="text-gray-600">Email:</span> <span
+                                        class="font-medium">dilshod.umarov@gmail.com</span></p>
+                                <p><span class="text-gray-600">Telefon:</span> <span class="font-medium">+998 90 123 45
+                                        67</span></p>
+                                <p><span class="text-gray-600">Manzil:</span> <span class="font-medium">Toshkent shahar,
+                                        Chilonzor tumani, 12-mavze, 34-uy</span></p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Buyurtma statusini yangilash</h4>
+                            <div class="flex gap-2">
+                                <button
+                                    class="px-3 py-1 text-xs bg-blue-100 text-blue-800 rounded-full hover:bg-blue-200 !rounded-button whitespace-nowrap">Yangi</button>
+                                <button
+                                    class="px-3 py-1 text-xs bg-orange-100 text-orange-800 rounded-full hover:bg-orange-200 !rounded-button whitespace-nowrap">Jarayonda</button>
+                                <button
+                                    class="px-3 py-1 text-xs bg-green-100 text-green-800 rounded-full hover:bg-green-200 !rounded-button whitespace-nowrap">Yetkazilgan</button>
+                                <button
+                                    class="px-3 py-1 text-xs bg-red-100 text-red-800 rounded-full hover:bg-red-200 !rounded-button whitespace-nowrap">Bekor
+                                    qilingan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="searchFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInputs = document.querySelectorAll('input[type="text"]');
+            searchInputs.forEach(input => {
+                input.addEventListener('input', function (e) {
+                    console.log('Qidiruv: ', e.target.value);
+                });
+            });
+        });
+    </script>
+    <script id="filterFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const statusFilter = document.getElementById('statusFilter');
+            const statusDropdown = document.getElementById('statusDropdown');
+            statusFilter.addEventListener('click', function (e) {
+                e.preventDefault();
+                statusDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', function (e) {
+                if (!statusFilter.contains(e.target) && !statusDropdown.contains(e.target)) {
+                    statusDropdown.classList.add('hidden');
+                }
+            });
+            const statusOptions = statusDropdown.querySelectorAll('button');
+            statusOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    const statusText = this.querySelector('span:last-child').textContent;
+                    statusFilter.querySelector('span').textContent = statusText;
+                    statusDropdown.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+    <script id="modalFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const orderModal = document.getElementById('orderModal');
+            const closeModal = document.getElementById('closeModal');
+            const viewButtons = document.querySelectorAll('button[title="Tafsilotlar"]');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    orderModal.classList.remove('hidden');
+                });
+            });
+            closeModal.addEventListener('click', function () {
+                orderModal.classList.add('hidden');
+            });
+            orderModal.addEventListener('click', function (e) {
+                if (e.target === orderModal) {
+                    orderModal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+    <script id="statusUpdateFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const statusUpdateButtons = document.querySelectorAll('button[title="Statusni yangilash"]');
+            const modalStatusButtons = document.querySelectorAll('#orderModal button[class*="bg-"]');
+            statusUpdateButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    console.log('Status yangilanmoqda...');
+                });
+            });
+            modalStatusButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const status = this.textContent.trim();
+                    console.log('Status yangilandi: ', status);
+                    document.getElementById('orderModal').classList.add('hidden');
+                });
+            });
+        });
+    </script>
+    <script id="paginationFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const paginationButtons = document.querySelectorAll('button[class*="px-3 py-2"]');
+            const itemsPerPageButton = document.getElementById('itemsPerPage');
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    if (!this.disabled) {
+                        console.log('Sahifa o\'zgartirildi');
+                    }
+                });
+            });
+            itemsPerPageButton.addEventListener('click', function () {
+                console.log('Sahifadagi elementlar soni o\'zgartirildi');
+            });
+        });
+    </script>
+</body>
+</html>

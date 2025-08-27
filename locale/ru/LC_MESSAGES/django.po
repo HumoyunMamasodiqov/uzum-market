@@ -1,0 +1,647 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-11 10:05+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: .\Authentication\templates\profile.html:9
+msgid "Profile"
+msgstr "Профиль"
+
+#: .\Authentication\templates\profile.html:159
+#: .\backend\templates\navigation.html:134
+msgid "Bosh sahifa"
+msgstr ""
+
+#: .\Authentication\templates\profile.html:181
+#: .\backend\templates\navigation.html:156
+msgid "Katalog"
+msgstr "Каталог"
+
+#: .\Authentication\templates\profile.html:193
+#: .\backend\templates\navigation.html:168
+msgid "Savat"
+msgstr "Корзина"
+
+#: .\Authentication\templates\profile.html:215
+#: .\backend\templates\navigation.html:189
+msgid "Kabinet"
+msgstr ""
+
+#: .\Authentication\templates\profile.html:235
+msgid "Balans"
+msgstr "Баланс"
+
+#: .\Authentication\templates\profile.html:239
+msgid "Ballar"
+msgstr "Очки"
+
+#: .\Authentication\templates\profile.html:247
+msgid "Hisobni to'ldirish"
+msgstr "Пополнение счета"
+
+#: .\Authentication\templates\profile.html:251
+msgid "Kuponlar"
+msgstr "Купоны"
+
+#: .\Authentication\templates\profile.html:259
+#: .\Authentication\templates\profile.html:531
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Персональная информация"
+
+#: .\Authentication\templates\profile.html:264
+msgid "Kartalar"
+msgstr "Карты"
+
+#: .\Authentication\templates\profile.html:269
+msgid "Tranzaksiyalar"
+msgstr " Транзакции "
+
+#: .\Authentication\templates\profile.html:274
+#: .\Authentication\templates\profile.html:367
+#: .\backend\templates\navigation.html:218
+msgid "Buyurtmalarim"
+msgstr "Мои заказы"
+
+#: .\Authentication\templates\profile.html:279
+msgid "Bo'lib to'lash"
+msgstr "Рассрочка платежа"
+
+#: .\Authentication\templates\profile.html:289
+msgid "Manzillarim"
+msgstr "Мои адреса"
+
+#: .\Authentication\templates\profile.html:343
+msgid "Bosh sahifaga qaytish"
+msgstr "Вернуться на главную страницу"
+
+#: .\Authentication\templates\profile.html:353
+msgid "Chiqish"
+msgstr "Выход"
+
+#: .\Authentication\templates\profile.html:380
+#: .\Authentication\templates\profile.html:445
+msgid "Buyurtma raqami"
+msgstr "Номер заказа"
+
+#: .\Authentication\templates\profile.html:383
+#: .\Authentication\templates\profile.html:794
+#: .\Authentication\templates\profile.html:1189
+msgid "Sana"
+msgstr "Дата"
+
+#: .\Authentication\templates\profile.html:386
+msgid "Summasi"
+msgstr "Количество"
+
+#: .\Authentication\templates\profile.html:389
+#: .\Authentication\templates\profile.html:453
+#: .\Authentication\templates\profile.html:806
+#: .\Authentication\templates\profile.html:918
+msgid "Holati"
+msgstr "Статус"
+
+#: .\Authentication\templates\profile.html:392
+msgid "Harakatlar"
+msgstr "Действия"
+
+#: .\Authentication\templates\profile.html:407
+msgid "Ko'rish"
+msgstr "Вид"
+
+#: .\Authentication\templates\profile.html:417
+#: .\Authentication\templates\profile.html:495
+#: .\Authentication\templates\profile.html:866
+msgid "Jami"
+msgstr "Общий"
+
+#: .\Authentication\templates\profile.html:417
+msgid "ta buyurtma"
+msgstr "заказ"
+
+#: .\Authentication\templates\profile.html:422
+msgid "Yangi buyurtma"
+msgstr "Новый заказ"
+
+#: .\Authentication\templates\profile.html:434
+msgid "Buyurtma"
+msgstr "Заказ"
+
+#: .\Authentication\templates\profile.html:441
+#: .\Authentication\templates\profile.html:906
+msgid "Umumiy ma'lumot"
+msgstr "Общая информация"
+
+#: .\Authentication\templates\profile.html:459
+#: .\Authentication\templates\profile.html:1129
+msgid "To'lov usuli"
+msgstr "Способ оплаты"
+
+#: .\Authentication\templates\profile.html:460
+#: .\Authentication\templates\profile.html:1133
+msgid "Karta orqali"
+msgstr "Картой"
+
+#: .\Authentication\templates\profile.html:463
+#: .\Authentication\templates\profile.html:797
+#: .\Authentication\templates\profile.html:925
+msgid "Jami summa"
+msgstr "Общая сумма"
+
+#: .\Authentication\templates\profile.html:471
+msgid "Buyurtma tarkibi"
+msgstr "Заказать контент"
+
+#: .\Authentication\templates\profile.html:487
+msgid "Mahsulotlar summasi"
+msgstr "Сумма продуктов"
+
+#: .\Authentication\templates\profile.html:491
+#: .\Authentication\templates\profile.html:504
+msgid "Yetkazib berish"
+msgstr "Доставка"
+
+#: .\Authentication\templates\profile.html:516
+msgid "Chekni yuklab olish"
+msgstr "Проверить загрузку"
+
+#: .\Authentication\templates\profile.html:535
+msgid "Tahrirlash"
+msgstr "Редактирование"
+
+#: .\Authentication\templates\profile.html:549
+#: .\Authentication\templates\profile.html:597
+msgid "F.I.Sh"
+msgstr "Ф.И.Ш"
+
+#: .\Authentication\templates\profile.html:553
+msgid "Pasport seriyasi"
+msgstr "Паспорт серии"
+
+#: .\Authentication\templates\profile.html:558
+msgid "Elektron pochta"
+msgstr " Электронная почта "
+
+#: .\Authentication\templates\profile.html:562
+msgid "Telefon raqami"
+msgstr "Номер телефона"
+
+#: .\Authentication\templates\profile.html:567
+#: .\Authentication\templates\profile.html:624
+msgid "Ish joyi"
+msgstr "Рабочее место"
+
+#: .\Authentication\templates\profile.html:571
+msgid "Ish joyi manzili"
+msgstr "Адрес рабочего места"
+
+#: .\Authentication\templates\profile.html:576
+msgid "Tug'ilgan sana"
+msgstr "Дата рождения"
+
+#: .\Authentication\templates\profile.html:580
+#: .\Authentication\templates\profile.html:643
+msgid "Manzil"
+msgstr "Адрес"
+
+#: .\Authentication\templates\profile.html:586
+#: .\Authentication\templates\profile.html:649
+msgid "Jinsi"
+msgstr "пол"
+
+#: .\Authentication\templates\profile.html:630
+msgid "Ish manzili"
+msgstr "Рабочий адрес"
+
+#: .\Authentication\templates\profile.html:660
+#: .\Authentication\templates\profile.html:736
+#: .\Authentication\templates\profile.html:1105
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+#: .\Authentication\templates\profile.html:664
+#: .\Authentication\templates\profile.html:740
+#: .\Authentication\templates\profile.html:1107
+msgid "Saqlash"
+msgstr "Сохранять"
+
+#: .\Authentication\templates\profile.html:676
+msgid "Mening kartalarim"
+msgstr "Мои карты"
+
+#: .\Authentication\templates\profile.html:680
+msgid "Yangi karta"
+msgstr "Новая карта"
+
+#: .\Authentication\templates\profile.html:686
+#: .\Authentication\templates\profile.html:755
+msgid "Karta qo'shish"
+msgstr "Добавить карту"
+
+#: .\Authentication\templates\profile.html:697
+msgid "Karta egasi"
+msgstr "Владелец карты"
+
+#: .\Authentication\templates\profile.html:751
+msgid "Sizda saqlangan kartalar mavjud emas"
+msgstr "У вас нет сохранённых карт"
+
+#: .\Authentication\templates\profile.html:769
+msgid "Bo'lib to'lash shartnomalari"
+msgstr "Договоры рассрочки"
+
+#: .\Authentication\templates\profile.html:774
+msgid "Faol shartnomalar"
+msgstr "Активные договоры"
+
+#: .\Authentication\templates\profile.html:778
+msgid "Yakunlanganlar"
+msgstr "Завершённые"
+
+#: .\Authentication\templates\profile.html:791
+#: .\Authentication\templates\profile.html:910
+#: .\Authentication\templates\profile.html:914
+msgid "Shartnoma raqami"
+msgstr "Номер договора"
+
+#: .\Authentication\templates\profile.html:800
+#: .\Authentication\templates\profile.html:929
+msgid "Qolgan summa"
+msgstr "Оставшаяся сумма"
+
+#: .\Authentication\templates\profile.html:803
+#: .\Authentication\templates\profile.html:933
+msgid "Keyingi to'lov"
+msgstr "Следующий платёж"
+
+#: .\Authentication\templates\profile.html:833
+#: .\Authentication\templates\profile.html:856
+msgid "Batafsil"
+msgstr "Подробнее"
+
+#: .\Authentication\templates\profile.html:866
+msgid "ta faol shartnoma"
+msgstr "активных договоров"
+
+#: .\Authentication\templates\profile.html:870
+msgid "Yangi shartnoma"
+msgstr "Новый договор"
+
+#: .\Authentication\templates\profile.html:881
+msgid "Yakunlangan shartnomalar yo'q"
+msgstr "Нет завершённых договоров"
+
+#: .\Authentication\templates\profile.html:884
+msgid "Sizda hozircha yakunlangan bo'lib to'lash shartnomalari mavjud emas."
+msgstr "У вас пока нет завершённых договоров рассрочки."
+
+#: .\Authentication\templates\profile.html:897
+msgid "Shartnoma"
+msgstr "Договор"
+
+#: .\Authentication\templates\profile.html:942
+msgid "To'langan"
+msgstr "Оплачено"
+
+#: .\Authentication\templates\profile.html:951
+msgid "To'lovlar jadvali"
+msgstr "График платежей"
+
+#: .\Authentication\templates\profile.html:1009
+msgid "Mahsulot"
+msgstr "Продукт"
+
+#: .\Authentication\templates\profile.html:1023
+#: .\Authentication\templates\profile.html:1150
+msgid "To'lovni amalga oshirish"
+msgstr "Оплатить"
+
+#: .\Authentication\templates\profile.html:1037
+msgid "Mening manzillarim"
+msgstr "Мои адреса"
+
+#: .\Authentication\templates\profile.html:1041
+msgid "Yangi manzil"
+msgstr "Новый адрес"
+
+#: .\Authentication\templates\profile.html:1052
+msgid "Sizda saqlangan manzillar mavjud emas"
+msgstr "У вас нет сохранённых адресов"
+
+#: .\Authentication\templates\profile.html:1056
+#: .\Authentication\templates\profile.html:1061
+msgid "Manzil qo'shish"
+msgstr "Добавить адрес"
+
+#: .\Authentication\templates\profile.html:1066
+msgid "Viloyat"
+msgstr "Область"
+
+#: .\Authentication\templates\profile.html:1069
+msgid "Viloyat tanlang"
+msgstr "Выберите область"
+
+#: .\Authentication\templates\profile.html:1078
+msgid "Tuman/Shahar"
+msgstr "Район/Город"
+
+#: .\Authentication\templates\profile.html:1081
+msgid "Tuman tanlang"
+msgstr "Выберите район"
+
+#: .\Authentication\templates\profile.html:1085
+msgid "To'liq manzil"
+msgstr "Полный адрес"
+
+#: .\Authentication\templates\profile.html:1091
+msgid "Qishloq/MFY"
+msgstr "Посёлок/МФЙ"
+
+#: .\Authentication\templates\profile.html:1096
+msgid "Mo'ljal"
+msgstr "Ориентир"
+
+#: .\Authentication\templates\profile.html:1102
+msgid "Asosiy manzil sifatida belgilash"
+msgstr "Установить как основной адрес"
+
+#: .\Authentication\templates\profile.html:1120
+#: .\Authentication\templates\profile.html:1190
+msgid "Summa"
+msgstr "Сумма"
+
+#: .\Authentication\templates\profile.html:1145
+msgid "Bank"
+msgstr "Банк"
+
+#: .\Authentication\templates\profile.html:1163
+msgid "chegirma"
+msgstr "скидка"
+
+#: .\Authentication\templates\profile.html:1164
+msgid "Har qanday mahsulotga"
+msgstr "На любой товар"
+
+#: .\Authentication\templates\profile.html:1167
+msgid "Faol"
+msgstr "Активный"
+
+#: .\Authentication\templates\profile.html:1171
+msgid "Kupon kodi"
+msgstr "Промокод"
+
+#: .\Authentication\templates\profile.html:1174
+msgid "Nusxa olish"
+msgstr "Скопировать"
+
+#: .\Authentication\templates\profile.html:1191
+msgid "Status"
+msgstr "Статус"
+
+#: .\Authentication\templates\profile.html:1198
+msgid "To'landi"
+msgstr "Оплачено"
+
+#: .\Authentication\templates\profile.html:1203
+msgid "Bekor qilindi"
+msgstr "Отменено"
+
+#: .\Authentication\templates\profile.html:1212
+msgid "Chat"
+msgstr "Чат"
+
+#: .\Authentication\templates\profile.html:1227
+msgid "Xabar yozing..."
+msgstr "Напишите сообщение..."
+
+#: .\Shop\settings.py:102
+msgid "Uzbek"
+msgstr ""
+
+#: .\Shop\settings.py:103
+msgid "Russian"
+msgstr ""
+
+#: .\Shop\settings.py:104
+msgid "English"
+msgstr ""
+
+#: .\backend\templates\base.html:31
+msgid "Uzum Market — O‘zbekistondagi Internet-do'kon va Marketpleys"
+msgstr "Uzum Market — Интернет-магазин и Маркетплейс в Узбекистане"
+
+#: .\backend\templates\home.html:74
+msgid "Onalar va bolalar uchun"
+msgstr "Детский мир"
+
+#: .\backend\templates\home.html:79
+msgid "Arzon narxlar kafolati"
+msgstr "Гарантия низких цен"
+
+#: .\backend\templates\home.html:84
+msgid "Zamonaviy Bozor"
+msgstr "Модный Базар"
+
+#: .\backend\templates\home.html:90
+msgid "Hafta tovarlar"
+msgstr "Товары недели"
+
+#: .\backend\templates\home.html:100
+msgid "Mashhur"
+msgstr "Популярное"
+
+#: .\backend\templates\home.html:126 .\backend\templates\home.html:136
+msgid "Arzon narx kafolati"
+msgstr "Гарантия низкой цены"
+
+#: .\backend\templates\home.html:131
+msgid "Super narx"
+msgstr "Суперцена"
+
+#: .\backend\templates\home.html:155
+msgid "55"
+msgstr ""
+
+#: .\backend\templates\home.html:172
+msgid "Faqat 10 dona bor"
+msgstr "Их всего 10 штук."
+
+#: .\backend\templates\home.html:176
+msgid "Tovar savatga qo'shildi"
+msgstr "Товар добавлен в корзину"
+
+#: .\backend\templates\navigation.html:89
+#: .\backend\templates\navigation.html:204
+msgid "Toshkent"
+msgstr "Ташкент"
+
+#: .\backend\templates\navigation.html:96
+msgid "yetkazib beriladigan shahar"
+msgstr "город доставки"
+
+#: .\backend\templates\navigation.html:108
+#: .\backend\templates\navigation.html:271
+msgid "Mahsulotlar va turkumlar izlash"
+msgstr "Искать товары и категории"
+
+#: .\backend\templates\navigation.html:211
+msgid "Topshirish punktlari"
+msgstr "Пункты выдачи"
+
+#: .\backend\templates\navigation.html:215
+msgid "Sotuvchi bo‘lish"
+msgstr "Стать продавцом"
+
+#: .\backend\templates\navigation.html:216
+msgid "Topshirish punktini ochish"
+msgstr "Открыть пункт выдачи"
+
+#: .\backend\templates\navigation.html:217
+msgid "Savol-javob"
+msgstr "Вопрос-ответ"
+
+#: .\backend\templates\navigation.html:292
+msgid "Kirish"
+msgstr "Войти"
+
+#: .\backend\templates\navigation.html:313
+msgid "Shaharni tanlang"
+msgstr "Выберите город"
+
+#: .\backend\templates\navigation.html:453
+msgid "Kategoriyalar"
+msgstr "Категории"
+
+#: .\backend\templates\navigation.html:455
+msgid "Elektronika"
+msgstr " Электроника "
+
+#: .\backend\templates\navigation.html:457
+msgid "Maishiy texnika"
+msgstr " Бытовая техника "
+
+#: .\backend\templates\navigation.html:459
+msgid "Kiyim"
+msgstr " Одежда "
+
+#: .\backend\templates\navigation.html:461
+msgid "Poyabzallar"
+msgstr " Обувь "
+
+#: .\backend\templates\navigation.html:463
+msgid "Aksessuarlar"
+msgstr " Аксессуары "
+
+#: .\backend\templates\navigation.html:466
+msgid "Go'zallik va parvarish"
+msgstr " Красота и уход "
+
+#: .\backend\templates\navigation.html:468
+msgid "Salomatlik"
+msgstr " Здоровье "
+
+#: .\backend\templates\navigation.html:470
+msgid "Uy ro'zg'or buyumlari"
+msgstr " Товары для дома "
+
+#: .\backend\templates\navigation.html:473
+msgid "Qurilish va ta'mirlash"
+msgstr " Строительство и ремонт "
+
+#: .\backend\templates\navigation.html:475
+msgid "Yana"
+msgstr " Ещё "
+
+#~ msgid "Yuborilgan"
+#~ msgstr "Отправил"
+
+#~ msgid "Karta raqami"
+#~ msgstr "Номер карты"
+
+#~ msgid "Amal qilish muddati"
+#~ msgstr "Срок действия"
+
+#~ msgid "Asosiy karta"
+#~ msgstr "Основная карта"
+
+#~ msgid "Belgilash"
+#~ msgstr "Установить"
+
+#~ msgid "Qarz"
+#~ msgstr "Задолженность"
+
+#~ msgid "Kutilmoqda"
+#~ msgstr "Ожидается"
+
+#~ msgid "Salom! Qanday yordam bera olaman?"
+#~ msgstr "Здравствуйте! Чем могу помочь?"
+
+#~ msgid "Salom, hisobimga pul tushmadi"
+#~ msgstr "Здравствуйте, деньги не поступили на мой счёт"
+
+#~ msgid "Saralangan"
+#~ msgstr "Избранное"
+
+#~ msgid "Hafta tovarlari"
+#~ msgstr "Товары недели"
+
+#~ msgid "Biz haqimizda"
+#~ msgstr "О нас"
+
+#~ msgid "Foydalanuvchilarga"
+#~ msgstr "Пользователям"
+
+#~ msgid "Biz bilan bog'lanish"
+#~ msgstr " Связаться с нами "
+
+#~ msgid "Savol-Javob"
+#~ msgstr "Вопрос-ответ"
+
+#~ msgid "Tadbirkorlarga"
+#~ msgstr "Для предпринимателей"
+
+#~ msgid "Uzumda soting"
+#~ msgstr " Продавайте на Uzum "
+
+#~ msgid "Sotuvchi kabinetiga kirish"
+#~ msgstr " Вход для продавцов "
+
+#~ msgid "Uzum ijtimoiy tarmoqlarda"
+#~ msgstr "Uzum в соцсетях"
+
+#~ msgid "Maxfiylik kelishuvi"
+#~ msgstr "Соглашение о конфиденциальности"
+
+#~ msgid "Foydalanuvchi kelishuvi"
+#~ msgstr "Пользовательское соглашение"
+
+#~ msgid ""
+#~ "«2025© XK MCHJ «UZUM MARKET». STIR 309376127. Barcha huquqlar "
+#~ "himoyalangan»"
+#~ msgstr "«2025© ООО «UZUM MARKET». ИНН 309376127. Все права защищены»"
+
+#~ msgid "2336 so'm/oyiga"
+#~ msgstr "2336 сум/мес."
+
+#~ msgid "Savatga"
+#~ msgstr "В корзину"
+
+#, fuzzy
+#~ msgid "Buyurtmalarni rasmiylashtirish"
+#~ msgstr "Оформить заказ"

@@ -1,0 +1,644 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-11 10:05+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\Authentication\templates\profile.html:9
+msgid "Profile"
+msgstr "Profile"
+
+#: .\Authentication\templates\profile.html:159
+#: .\backend\templates\navigation.html:134
+msgid "Bosh sahifa"
+msgstr ""
+
+#: .\Authentication\templates\profile.html:181
+#: .\backend\templates\navigation.html:156
+msgid "Katalog"
+msgstr "Catalog"
+
+#: .\Authentication\templates\profile.html:193
+#: .\backend\templates\navigation.html:168
+msgid "Savat"
+msgstr "Basket"
+
+#: .\Authentication\templates\profile.html:215
+#: .\backend\templates\navigation.html:189
+msgid "Kabinet"
+msgstr ""
+
+#: .\Authentication\templates\profile.html:235
+msgid "Balans"
+msgstr "Balance"
+
+#: .\Authentication\templates\profile.html:239
+msgid "Ballar"
+msgstr "Points"
+
+#: .\Authentication\templates\profile.html:247
+msgid "Hisobni to'ldirish"
+msgstr "Top up balance"
+
+#: .\Authentication\templates\profile.html:251
+msgid "Kuponlar"
+msgstr "Coupons"
+
+#: .\Authentication\templates\profile.html:259
+#: .\Authentication\templates\profile.html:531
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Personal information"
+
+#: .\Authentication\templates\profile.html:264
+msgid "Kartalar"
+msgstr "Cards"
+
+#: .\Authentication\templates\profile.html:269
+msgid "Tranzaksiyalar"
+msgstr "Transactions"
+
+#: .\Authentication\templates\profile.html:274
+#: .\Authentication\templates\profile.html:367
+#: .\backend\templates\navigation.html:218
+msgid "Buyurtmalarim"
+msgstr "My orders"
+
+#: .\Authentication\templates\profile.html:279
+msgid "Bo'lib to'lash"
+msgstr "Installment"
+
+#: .\Authentication\templates\profile.html:289
+msgid "Manzillarim"
+msgstr "My addresses"
+
+#: .\Authentication\templates\profile.html:343
+msgid "Bosh sahifaga qaytish"
+msgstr "Return to homepage"
+
+#: .\Authentication\templates\profile.html:353
+msgid "Chiqish"
+msgstr "Logout"
+
+#: .\Authentication\templates\profile.html:380
+#: .\Authentication\templates\profile.html:445
+msgid "Buyurtma raqami"
+msgstr "Order number"
+
+#: .\Authentication\templates\profile.html:383
+#: .\Authentication\templates\profile.html:794
+#: .\Authentication\templates\profile.html:1189
+msgid "Sana"
+msgstr "Date"
+
+#: .\Authentication\templates\profile.html:386
+msgid "Summasi"
+msgstr "Amount"
+
+#: .\Authentication\templates\profile.html:389
+#: .\Authentication\templates\profile.html:453
+#: .\Authentication\templates\profile.html:806
+#: .\Authentication\templates\profile.html:918
+msgid "Holati"
+msgstr "Status"
+
+#: .\Authentication\templates\profile.html:392
+msgid "Harakatlar"
+msgstr "Actions"
+
+#: .\Authentication\templates\profile.html:407
+msgid "Ko'rish"
+msgstr "View"
+
+#: .\Authentication\templates\profile.html:417
+#: .\Authentication\templates\profile.html:495
+#: .\Authentication\templates\profile.html:866
+msgid "Jami"
+msgstr "Total"
+
+#: .\Authentication\templates\profile.html:417
+msgid "ta buyurtma"
+msgstr "orders"
+
+#: .\Authentication\templates\profile.html:422
+msgid "Yangi buyurtma"
+msgstr "New order"
+
+#: .\Authentication\templates\profile.html:434
+msgid "Buyurtma"
+msgstr "Order"
+
+#: .\Authentication\templates\profile.html:441
+#: .\Authentication\templates\profile.html:906
+msgid "Umumiy ma'lumot"
+msgstr "General information"
+
+#: .\Authentication\templates\profile.html:459
+#: .\Authentication\templates\profile.html:1129
+msgid "To'lov usuli"
+msgstr "Payment method"
+
+#: .\Authentication\templates\profile.html:460
+#: .\Authentication\templates\profile.html:1133
+msgid "Karta orqali"
+msgstr "By card"
+
+#: .\Authentication\templates\profile.html:463
+#: .\Authentication\templates\profile.html:797
+#: .\Authentication\templates\profile.html:925
+msgid "Jami summa"
+msgstr "Total amount"
+
+#: .\Authentication\templates\profile.html:471
+msgid "Buyurtma tarkibi"
+msgstr "Order contents"
+
+#: .\Authentication\templates\profile.html:487
+msgid "Mahsulotlar summasi"
+msgstr "Total product cost"
+
+#: .\Authentication\templates\profile.html:491
+#: .\Authentication\templates\profile.html:504
+msgid "Yetkazib berish"
+msgstr "Delivery"
+
+#: .\Authentication\templates\profile.html:516
+msgid "Chekni yuklab olish"
+msgstr "Download receipt"
+
+#: .\Authentication\templates\profile.html:535
+msgid "Tahrirlash"
+msgstr "Edit"
+
+#: .\Authentication\templates\profile.html:549
+#: .\Authentication\templates\profile.html:597
+msgid "F.I.Sh"
+msgstr "Full name"
+
+#: .\Authentication\templates\profile.html:553
+msgid "Pasport seriyasi"
+msgstr "Passport series"
+
+#: .\Authentication\templates\profile.html:558
+msgid "Elektron pochta"
+msgstr "Email"
+
+#: .\Authentication\templates\profile.html:562
+msgid "Telefon raqami"
+msgstr "Phone number"
+
+#: .\Authentication\templates\profile.html:567
+#: .\Authentication\templates\profile.html:624
+msgid "Ish joyi"
+msgstr "Workplace"
+
+#: .\Authentication\templates\profile.html:571
+msgid "Ish joyi manzili"
+msgstr "Work address"
+
+#: .\Authentication\templates\profile.html:576
+msgid "Tug'ilgan sana"
+msgstr "Date of birth"
+
+#: .\Authentication\templates\profile.html:580
+#: .\Authentication\templates\profile.html:643
+msgid "Manzil"
+msgstr "Address"
+
+#: .\Authentication\templates\profile.html:586
+#: .\Authentication\templates\profile.html:649
+msgid "Jinsi"
+msgstr "Gender"
+
+#: .\Authentication\templates\profile.html:630
+msgid "Ish manzili"
+msgstr "Work address"
+
+#: .\Authentication\templates\profile.html:660
+#: .\Authentication\templates\profile.html:736
+#: .\Authentication\templates\profile.html:1105
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+#: .\Authentication\templates\profile.html:664
+#: .\Authentication\templates\profile.html:740
+#: .\Authentication\templates\profile.html:1107
+msgid "Saqlash"
+msgstr "Save"
+
+#: .\Authentication\templates\profile.html:676
+msgid "Mening kartalarim"
+msgstr "My cards"
+
+#: .\Authentication\templates\profile.html:680
+msgid "Yangi karta"
+msgstr "New card"
+
+#: .\Authentication\templates\profile.html:686
+#: .\Authentication\templates\profile.html:755
+msgid "Karta qo'shish"
+msgstr "Add card"
+
+#: .\Authentication\templates\profile.html:697
+msgid "Karta egasi"
+msgstr "Cardholder"
+
+#: .\Authentication\templates\profile.html:751
+msgid "Sizda saqlangan kartalar mavjud emas"
+msgstr "You have no saved cards"
+
+#: .\Authentication\templates\profile.html:769
+msgid "Bo'lib to'lash shartnomalari"
+msgstr "Installment contracts"
+
+#: .\Authentication\templates\profile.html:774
+msgid "Faol shartnomalar"
+msgstr "Active contracts"
+
+#: .\Authentication\templates\profile.html:778
+msgid "Yakunlanganlar"
+msgstr "Completed"
+
+#: .\Authentication\templates\profile.html:791
+#: .\Authentication\templates\profile.html:910
+#: .\Authentication\templates\profile.html:914
+msgid "Shartnoma raqami"
+msgstr "Contract number"
+
+#: .\Authentication\templates\profile.html:800
+#: .\Authentication\templates\profile.html:929
+msgid "Qolgan summa"
+msgstr "Remaining amount"
+
+#: .\Authentication\templates\profile.html:803
+#: .\Authentication\templates\profile.html:933
+msgid "Keyingi to'lov"
+msgstr "Next payment"
+
+#: .\Authentication\templates\profile.html:833
+#: .\Authentication\templates\profile.html:856
+msgid "Batafsil"
+msgstr "Details"
+
+#: .\Authentication\templates\profile.html:866
+msgid "ta faol shartnoma"
+msgstr "active contracts"
+
+#: .\Authentication\templates\profile.html:870
+msgid "Yangi shartnoma"
+msgstr "New contract"
+
+#: .\Authentication\templates\profile.html:881
+msgid "Yakunlangan shartnomalar yo'q"
+msgstr "No completed contracts"
+
+#: .\Authentication\templates\profile.html:884
+msgid "Sizda hozircha yakunlangan bo'lib to'lash shartnomalari mavjud emas."
+msgstr "You currently have no completed installment contracts."
+
+#: .\Authentication\templates\profile.html:897
+msgid "Shartnoma"
+msgstr "Contract"
+
+#: .\Authentication\templates\profile.html:942
+msgid "To'langan"
+msgstr "Paid"
+
+#: .\Authentication\templates\profile.html:951
+msgid "To'lovlar jadvali"
+msgstr "Payment schedule"
+
+#: .\Authentication\templates\profile.html:1009
+msgid "Mahsulot"
+msgstr "Product"
+
+#: .\Authentication\templates\profile.html:1023
+#: .\Authentication\templates\profile.html:1150
+msgid "To'lovni amalga oshirish"
+msgstr "Make a payment"
+
+#: .\Authentication\templates\profile.html:1037
+msgid "Mening manzillarim"
+msgstr "My addresses"
+
+#: .\Authentication\templates\profile.html:1041
+msgid "Yangi manzil"
+msgstr "New address"
+
+#: .\Authentication\templates\profile.html:1052
+msgid "Sizda saqlangan manzillar mavjud emas"
+msgstr "You have no saved addresses"
+
+#: .\Authentication\templates\profile.html:1056
+#: .\Authentication\templates\profile.html:1061
+msgid "Manzil qo'shish"
+msgstr "Add address"
+
+#: .\Authentication\templates\profile.html:1066
+msgid "Viloyat"
+msgstr "Region"
+
+#: .\Authentication\templates\profile.html:1069
+msgid "Viloyat tanlang"
+msgstr "Select region"
+
+#: .\Authentication\templates\profile.html:1078
+msgid "Tuman/Shahar"
+msgstr "District/City"
+
+#: .\Authentication\templates\profile.html:1081
+msgid "Tuman tanlang"
+msgstr "Select district"
+
+#: .\Authentication\templates\profile.html:1085
+msgid "To'liq manzil"
+msgstr "Full address"
+
+#: .\Authentication\templates\profile.html:1091
+msgid "Qishloq/MFY"
+msgstr "Village/Neighborhood"
+
+#: .\Authentication\templates\profile.html:1096
+msgid "Mo'ljal"
+msgstr "Landmark"
+
+#: .\Authentication\templates\profile.html:1102
+msgid "Asosiy manzil sifatida belgilash"
+msgstr "Set as primary address"
+
+#: .\Authentication\templates\profile.html:1120
+#: .\Authentication\templates\profile.html:1190
+msgid "Summa"
+msgstr "Amount"
+
+#: .\Authentication\templates\profile.html:1145
+msgid "Bank"
+msgstr "Bank"
+
+#: .\Authentication\templates\profile.html:1163
+msgid "chegirma"
+msgstr "discount"
+
+#: .\Authentication\templates\profile.html:1164
+msgid "Har qanday mahsulotga"
+msgstr "For any product"
+
+#: .\Authentication\templates\profile.html:1167
+msgid "Faol"
+msgstr "Active"
+
+#: .\Authentication\templates\profile.html:1171
+msgid "Kupon kodi"
+msgstr "Coupon code"
+
+#: .\Authentication\templates\profile.html:1174
+msgid "Nusxa olish"
+msgstr "Copy"
+
+#: .\Authentication\templates\profile.html:1191
+msgid "Status"
+msgstr "Status"
+
+#: .\Authentication\templates\profile.html:1198
+msgid "To'landi"
+msgstr "Paid"
+
+#: .\Authentication\templates\profile.html:1203
+msgid "Bekor qilindi"
+msgstr "Cancelled"
+
+#: .\Authentication\templates\profile.html:1212
+msgid "Chat"
+msgstr "Chat"
+
+#: .\Authentication\templates\profile.html:1227
+msgid "Xabar yozing..."
+msgstr "Write a message..."
+
+#: .\Shop\settings.py:102
+msgid "Uzbek"
+msgstr ""
+
+#: .\Shop\settings.py:103
+msgid "Russian"
+msgstr ""
+
+#: .\Shop\settings.py:104
+msgid "English"
+msgstr ""
+
+#: .\backend\templates\base.html:31
+msgid "Uzum Market — O‘zbekistondagi Internet-do'kon va Marketpleys"
+msgstr "Uzum Market — Online Store and Marketplace in Uzbekistan"
+
+#: .\backend\templates\home.html:74
+msgid "Onalar va bolalar uchun"
+msgstr "For mothers and children"
+
+#: .\backend\templates\home.html:79
+msgid "Arzon narxlar kafolati"
+msgstr "Low price guarantee"
+
+#: .\backend\templates\home.html:84
+msgid "Zamonaviy Bozor"
+msgstr "Modern Bazaar"
+
+#: .\backend\templates\home.html:90
+msgid "Hafta tovarlar"
+msgstr "Weekly goods"
+
+#: .\backend\templates\home.html:100
+msgid "Mashhur"
+msgstr "Famous"
+
+#: .\backend\templates\home.html:126 .\backend\templates\home.html:136
+msgid "Arzon narx kafolati"
+msgstr "Low price guarantee"
+
+#: .\backend\templates\home.html:131
+msgid "Super narx"
+msgstr "Super price"
+
+#: .\backend\templates\home.html:155
+msgid "55"
+msgstr ""
+
+#: .\backend\templates\home.html:172
+msgid "Faqat 10 dona bor"
+msgstr "There are only 10 pieces."
+
+#: .\backend\templates\home.html:176
+msgid "Tovar savatga qo'shildi"
+msgstr "Product added to cart"
+
+#: .\backend\templates\navigation.html:89
+#: .\backend\templates\navigation.html:204
+msgid "Toshkent"
+msgstr "Tashkent"
+
+#: .\backend\templates\navigation.html:96
+msgid "yetkazib beriladigan shahar"
+msgstr ""
+
+#: .\backend\templates\navigation.html:108
+#: .\backend\templates\navigation.html:271
+msgid "Mahsulotlar va turkumlar izlash"
+msgstr "Search for products and categories"
+
+#: .\backend\templates\navigation.html:211
+msgid "Topshirish punktlari"
+msgstr "Delivery points"
+
+#: .\backend\templates\navigation.html:215
+msgid "Sotuvchi bo‘lish"
+msgstr "Become a seller"
+
+#: .\backend\templates\navigation.html:216
+msgid "Topshirish punktini ochish"
+msgstr "Open a delivery point"
+
+#: .\backend\templates\navigation.html:217
+msgid "Savol-javob"
+msgstr "Question and answer"
+
+#: .\backend\templates\navigation.html:292
+msgid "Kirish"
+msgstr "Enter"
+
+#: .\backend\templates\navigation.html:313
+msgid "Shaharni tanlang"
+msgstr "Select a city"
+
+#: .\backend\templates\navigation.html:453
+msgid "Kategoriyalar"
+msgstr "Categories"
+
+#: .\backend\templates\navigation.html:455
+msgid "Elektronika"
+msgstr "Electronics"
+
+#: .\backend\templates\navigation.html:457
+msgid "Maishiy texnika"
+msgstr "Household appliances"
+
+#: .\backend\templates\navigation.html:459
+msgid "Kiyim"
+msgstr "Clothes"
+
+#: .\backend\templates\navigation.html:461
+msgid "Poyabzallar"
+msgstr "Shoes"
+
+#: .\backend\templates\navigation.html:463
+msgid "Aksessuarlar"
+msgstr "Accessories"
+
+#: .\backend\templates\navigation.html:466
+msgid "Go'zallik va parvarish"
+msgstr "Beauty and care"
+
+#: .\backend\templates\navigation.html:468
+msgid "Salomatlik"
+msgstr "Health"
+
+#: .\backend\templates\navigation.html:470
+msgid "Uy ro'zg'or buyumlari"
+msgstr "Household items"
+
+#: .\backend\templates\navigation.html:473
+msgid "Qurilish va ta'mirlash"
+msgstr "Construction and repair"
+
+#: .\backend\templates\navigation.html:475
+msgid "Yana"
+msgstr "Again"
+
+#~ msgid "Yuborilgan"
+#~ msgstr "Sent"
+
+#~ msgid "Karta raqami"
+#~ msgstr "Card number"
+
+#~ msgid "Amal qilish muddati"
+#~ msgstr "Expiration date"
+
+#~ msgid "Asosiy karta"
+#~ msgstr "Primary card"
+
+#~ msgid "Belgilash"
+#~ msgstr "Set as"
+
+#~ msgid "Qarz"
+#~ msgstr "Debt"
+
+#~ msgid "Kutilmoqda"
+#~ msgstr "Pending"
+
+#~ msgid "Salom! Qanday yordam bera olaman?"
+#~ msgstr "Hello! How can I help you?"
+
+#~ msgid "Salom, hisobimga pul tushmadi"
+#~ msgstr "Hi, the money hasn’t been credited to my account"
+
+#~ msgid "Saralangan"
+#~ msgstr "Sorted"
+
+#~ msgid "Hafta tovarlari"
+#~ msgstr "Goods of the week"
+
+#~ msgid "Biz haqimizda"
+#~ msgstr "About Us"
+
+#~ msgid "Foydalanuvchilarga"
+#~ msgstr "To users"
+
+#~ msgid "Biz bilan bog'lanish"
+#~ msgstr "contact us"
+
+#~ msgid "Savol-Javob"
+#~ msgstr "Question and Answer"
+
+#~ msgid "Tadbirkorlarga"
+#~ msgstr "To entrepreneurs"
+
+#~ msgid "Uzumda soting"
+#~ msgstr "Sell on Vine"
+
+#~ msgid "Sotuvchi kabinetiga kirish"
+#~ msgstr "Login to the seller's account"
+
+#~ msgid "Uzum ijtimoiy tarmoqlarda"
+#~ msgstr "Grapes on social media"
+
+#~ msgid "Maxfiylik kelishuvi"
+#~ msgstr "Confidentiality Agreement"
+
+#~ msgid "Foydalanuvchi kelishuvi"
+#~ msgstr "User Agreement"
+
+#~ msgid ""
+#~ "«2025© XK MCHJ «UZUM MARKET». STIR 309376127. Barcha huquqlar "
+#~ "himoyalangan»"
+#~ msgstr "«2025© ХК МХЖ «УЗУМАРТЕ». STIR 309376127. All rights reserved»"
+
+#~ msgid "2336 so'm/oyiga"
+#~ msgstr "2336 soums/month"
+
+#~ msgid "Savatga"
+#~ msgstr "To the basket"
+
+#~ msgid "Buyurtmalarni rasmiylashtirish"
+#~ msgstr "Processing of orders"

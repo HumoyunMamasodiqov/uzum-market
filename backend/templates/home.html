@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% block content %}
+<title>{{ narsalar.tavsifi }}</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    swiper-container {
+        width: 1240px;
+        height: 413px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border-radius: 40px;
+
+    }
+
+    swiper-slide {
+        text-align: center;
+        font-size: 18px;
+        background: #444;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        border-radius: 40px;
+    }
+
+    swiper-slide img {
+        display: block;
+        width: 1240px;
+        height: 413px;
+        object-fit: cover;
+        cursor: pointer;
+        border-radius: 20px;
+        border-bottom-left-radius: 20px;
+
+    }
+
+    @media screen and (max-width: 1240px) {
+        .media {
+            display: none;
+        }
+
+        swiper-container {
+            margin-top: 10px;
+            width: 100%;
+            height: 193px;
+        }
+    }
+</style>
+{% if not searching %}
+<swiper-container class="mySwiper container_large" pagination="true" pagination-clickable="true" navigation="true"
+    space-between="30" centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false">
+
+    {% for item in caruselimg %}
+    <swiper-slide><img src="{{ item.img.url }}" alt=""></swiper-slide>
+    {% endfor %}
+
+</swiper-container>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+<div class="media">
+
+    <div class="container_large mt-4 flex justify-between">
+        <div class="w-[301px] h-[60px] bg-[#efefef] hover:bg-[#DEE0E5] flex justify-center rounded-xl items-center">
+            <img src="https://static.uzum.uz/static/promo_images/756b6f56-9d2d-414c-a9d3-37d40d1c808b" alt="baby"
+                width="40" height="40">
+            <span class="ml-[10px] text-[14px]">{% trans "Onalar va bolalar uchun" %}</span>
+        </div>
+        <div class="w-[301px] h-[60px] bg-[#efefef] hover:bg-[#DEE0E5] flex justify-center rounded-xl items-center">
+            <img src="https://static.uzum.uz/static/promo_images/a266cae1-db3a-4b40-a984-cf9220d9b2e8" alt="baby"
+                width="40" height="40">
+            <span class="ml-[10px] text-[14px]">{% trans "Arzon narxlar kafolati" %}</span>
+        </div>
+        <div class="w-[301px] h-[60px] bg-[#efefef] hover:bg-[#DEE0E5] flex justify-center rounded-xl items-center">
+            <img src="https://static.uzum.uz/static/promo_images/66eaead4-ce8b-45b2-8691-592ced656ccf" alt="baby"
+                width="40" height="40">
+            <span class="ml-[10px] text-[14px]">{% trans "Zamonaviy Bozor" %}</span>
+        </div>
+        <a href="{% url 'narsalar_list' 'elektronika' %}">
+            <div class="w-[301px] h-[60px] bg-[#efefef] hover:bg-[#DEE0E5] flex justify-center rounded-xl items-center">
+                <img src="https://static.uzum.uz/static/promo_images/a98e3eef-162f-47b1-b8d8-f6253393bd95" alt="baby"
+                    width="40" height="40">
+                <span class="ml-[10px] text-[14px]">{% trans "Hafta tovarlar" %}</span>
+            </div>
+        </a>
+    </div>
+</div>
+{% endif %}
+
+
+<div class="container_large mt-[48px]">
+    <div class="w-[140px] flex justify-between items-center">
+        <h2 class="text-[28px] font-semibold">{% trans "Mashhur" %}</h2>
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
+</div>
+
+<section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for narsalar in narsalar %}
+            <div data-id="{{ narsalar.id }}"
+                class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100 hover:border-indigo-200">
+                <div class="relative overflow-hidden">
+                    <a href="{% url 'detail' narsalar.id %}">
+                        <img alt="img"
+                            class="w-full h-68 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            src="{{ narsalar.img.url }}">
+                    </a>
+                    <div class="absolute top-3 left-3">
+                        {% if narsalar.original %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Original</span>
+                        {% endif %}
+                    </div>
+                    <div class="absolute top-3 right-3">
+                        <button
+                            class="wishlist-toggle w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-gray-50">
+                            <div class="w-5 h-5 flex items-center justify-center cursor-pointer">
+                                <i class="bi bi-heart text-gray-600"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 style="text-decoration: line-through;" class="font-semibold text-gray-500 mb-2">
+                        {{ narsalar.skid_narhi }} so'm</h3>
+                    <h3 class="font-semibold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                        {{ narsalar.asl_narhi }} so'm</h3>
+                    <div class="flex items-center mb-3">
+                        <span>{{ narsalar.tavsifi }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500 ml-2">{{ narsalar.sharhlar }} sharhlar</span>
+                        <button
+                            class="cart-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full transition-colors duration-500 whitespace-nowrap flex items-center justify-center gap-2">
+                            <i class="icon bi bi-cart2 text-lg transition-transform duration-500"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="col-span-full text-center text-gray-500">Hech narsa topilmadi. 😔</p>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-10">
+            <button id="toggle-products-btn"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                Barchasini ko'rish
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const products = document.querySelectorAll(".grid > div"); // Mahsulot kartalari container ichidagi divlar
+        const toggleBtn = document.getElementById("toggle-products-btn");
+        const initialVisibleCount = 8;
+
+        // Dastlab faqat 8 ta ko‘rsatamiz
+        function showLimited() {
+            products.forEach((product, i) => {
+                if (i < initialVisibleCount) {
+                    product.classList.remove("hidden");
+                } else {
+                    product.classList.add("hidden");
+                }
+            });
+            toggleBtn.textContent = "Barchasini ko'rish";
+        }
+
+        // Barchasini ko‘rsatamiz
+        function showAll() {
+            products.forEach(product => product.classList.remove("hidden"));
+            toggleBtn.textContent = "Kamroq ko‘rsatish";
+        }
+
+        // Boshlanish holati: faqat 8 ta
+        showLimited();
+
+        // Tugmani bosganda holatni almashtiramiz
+        toggleBtn.addEventListener("click", () => {
+            if (toggleBtn.textContent === "Barchasini ko'rish") {
+                showAll();
+            } else {
+                showLimited();
+                // Sahifani tepaga scroll qilmoqchi bo'lsangiz:
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // Saralangan mahsulotlar ro'yxati localStorage'dan o'qiladi
+        const wishlist = JSON.parse(localStorage.getItem("saralanganlar")) || [];
+        const heartToggles = document.querySelectorAll(".wishlist-toggle");
+
+        heartToggles.forEach(btn => {
+            const card = btn.closest("[data-id]");
+            if (!card) return;
+
+            const productId = card.dataset.id;
+            const icon = btn.querySelector("i");
+
+            // Agar mahsulot saralanganlar ro'yxatida bo'lsa, yurakni qizil qilib qo'yamiz
+            if (wishlist.includes(productId)) {
+                icon.className = "bi bi-heart-fill text-red-600";
+            }
+
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                let list = JSON.parse(localStorage.getItem("saralanganlar")) || [];
+
+                if (!list.includes(productId)) {
+                    list.push(productId);
+                    icon.className = "bi bi-heart-fill text-red-600";
+                } else {
+                    list = list.filter(id => id !== productId);
+                    icon.className = "bi bi-heart text-gray-600";
+                }
+
+                localStorage.setItem("saralanganlar", JSON.stringify(list));
+            });
+        });
+    });
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll(".cart-btn");
+
+        buttons.forEach(btn => {
+            const icon = btn.querySelector(".icon");
+
+            btn.addEventListener("click", () => {
+                if (!icon.classList.contains("bi-check2")) {
+                    // Cart → Check
+                    btn.classList.remove("bg-indigo-600", "hover:bg-indigo-700");
+                    btn.classList.add("bg-green-600", "hover:bg-green-700");
+
+                    icon.style.transition = "transform 0.5s";
+                    icon.style.transform = "rotateY(90deg)";
+
+                    setTimeout(() => {
+                        icon.classList.remove("bi-cart2");
+                        icon.classList.add("bi-check2");
+                        icon.style.transform = "rotateY(0deg)";
+                    }, 250);
+                } else {
+                    // Check → Cart
+                    btn.classList.remove("bg-green-600", "hover:bg-green-700");
+                    btn.classList.add("bg-indigo-600", "hover:bg-indigo-700");
+
+                    icon.style.transition = "transform 0.5s";
+                    icon.style.transform = "rotateY(90deg)";
+
+                    setTimeout(() => {
+                        icon.classList.remove("bi-check2");
+                        icon.classList.add("bi-cart2");
+                        icon.style.transform = "rotateY(0deg)";
+                    }, 250);
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

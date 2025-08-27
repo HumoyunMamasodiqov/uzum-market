@@ -1,0 +1,723 @@
+{% load static %}
+{% load i18n %}
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+<title>{{ narsalar.tavsifi }}</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+  .container_large {
+    max-width: 1240px;
+    margin: 0 auto;
+    margin-bottom: 15px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+
+  swiper-container {
+    width: 1240px;
+    height: 413px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border-radius: 40px;
+
+  }
+
+  swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    border-radius: 40px;
+  }
+
+  swiper-slide img {
+    display: block;
+    width: 1240px;
+    height: 413px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 20px;
+    border-bottom-left-radius: 20px;
+
+  }
+
+  .elektronika {
+    position: relative;
+    transition: 0.5s all ease;
+  }
+
+  .elektronika:hover {
+    color: #000;
+  }
+
+  .elektronika:before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #000;
+    transition: 0.5s all ease;
+  }
+
+  .elektronika:hover:before {
+    width: 100%;
+  }
+</style>
+<div class="w-[428px] h-[32px] flex items-center text-[14px] px-[10px] justify-between md:hidden sm:hidden">
+  <div id="cityTrigger" class="flex items-center space-x-1 cursor-pointer md:flex sm:flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-700" fill="none" viewBox="0 0 24 24"
+      stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 11c1.104 0 2-.896 2-2s-.896-2-2-2-2 .896-2 2 .896 2 2 2z" />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+    </svg>
+    <span id="currentCity" class="text-black">{% trans 'Toshkent' %}</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1 text-gray-600" fill="none" viewBox="0 0 24 24"
+      stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+  <span id="cityTrigger2" class="text-[#656773] cursor-pointer md:hidden sm:hidden">
+    {% trans 'yetkazib beriladigan shahar' %}
+  </span>
+</div>
+<div class="w-[428px] h-[46px] text-[14px] flex items-center p-[7px] justify-evenly md:hidden sm:hidden">
+  <form id="searchFormNav" method="get" class="flex-1 max-w-2xl mx-8">
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <i class="bi bi-search text-gray-400 text-lg"></i>
+      </div>
+      <input id="searchInputNav" placeholder="{% trans 'Mahsulotlar va turkumlar izlash' %}"
+        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+        type="text">
+    </div>
+  </form>
+  <a href="{% url 'saralangan' %}">
+    <i class="bi bi-heart text-[20px] cursor-pointer"></i>
+  </a>
+</div>
+<div
+  class="w-[428px] h-[75px] bg-white border-t-[1px] border-gray-300 fixed bottom-0 z-50 flex items-center justify-center md:hidden sm:hidden">
+  <a href="{% url 'home' %}" class="w-[85px] h-[51px] flex flex-col items-center justify-center">
+    <svg width="28" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="ui-icon ">
+      <g id="Icon">
+        <g id="Icon_2">
+          <path
+            d="M14.5001 7.54553C14.1116 7.54553 13.7296 7.562 13.351 7.59492L13.3444 12.9357H15.6493V7.59492C15.2706 7.54553 14.8887 7.54553 14.5001 7.54553Z"
+            fill="#7000FF"></path>
+          <path
+            d="M19.0543 19.1165C20.2621 17.9087 20.9407 16.2705 20.9407 14.5623V10.7065C20.1054 10.4275 19.2516 10.2075 18.3855 10.048V14.5393C18.3855 17.7694 17.0158 19.4586 14.5001 19.4586C11.9845 19.4586 10.618 17.7694 10.618 14.5393V10.048C9.75095 10.2079 8.89607 10.4279 8.05957 10.7065V14.5623C8.05957 16.2705 8.73813 17.9087 9.94597 19.1165C11.1538 20.3243 12.792 21.0029 14.5001 21.0029C16.2083 21.0029 17.8465 20.3243 19.0543 19.1165Z"
+            fill="#7000FF"></path>
+          <path
+            d="M14.5 2C7.87258 2 2.5 7.37258 2.5 14C2.5 20.6274 7.87258 26 14.5 26C21.1274 26 26.5 20.6274 26.5 14C26.5 7.37258 21.1274 2 14.5 2ZM4 14C4 8.20101 8.70101 3.5 14.5 3.5C20.299 3.5 25 8.20101 25 14C25 19.799 20.299 24.5 14.5 24.5C8.70101 24.5 4 19.799 4 14Z"
+            fill="#7000FF"></path>
+        </g>
+      </g>
+    </svg>
+    <span class="text-[12px] font-medium text-[#7000FF]">{% trans 'Bosh sahifa' %}</span>
+  </a>
+  <a href="#" class="w-[85px] h-[51px] flex flex-col items-center justify-center">
+    <svg data-v-2747b27c="" width="28" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg"
+      class="ui-icon ">
+      <g id="Icon">
+        <g id="Icon_2">
+          <path
+            d="M1.5 12.5C1.5 7.25329 5.75329 3 11 3C16.2467 3 20.5 7.25329 20.5 12.5C20.5 14.853 19.6445 17.0062 18.2276 18.6656L24.2795 24.6993C24.5728 24.9917 24.5735 25.4666 24.2811 25.7599C23.9886 26.0532 23.5138 26.054 23.2204 25.7615L17.1671 19.7264C15.5075 21.144 13.3537 22 11 22C5.75329 22 1.5 17.7467 1.5 12.5ZM11 4.5C6.58172 4.5 3 8.08172 3 12.5C3 16.9183 6.58172 20.5 11 20.5C15.4183 20.5 19 16.9183 19 12.5C19 8.08172 15.4183 4.5 11 4.5Z"
+            fill="#8B8E99"></path>
+          <path
+            d="M22.75 6.00003C22.3358 6.00003 22 6.33582 22 6.75003C22 7.16424 22.3358 7.50003 22.75 7.50003H26.75C27.1642 7.50003 27.5 7.16424 27.5 6.75003C27.5 6.33582 27.1642 6.00003 26.75 6.00003H22.75Z"
+            fill="#8B8E99"></path>
+          <path
+            d="M22.75 11.75C22.3358 11.75 22 12.0858 22 12.5C22 12.9142 22.3358 13.25 22.75 13.25H26.75C27.1642 13.25 27.5 12.9142 27.5 12.5C27.5 12.0858 27.1642 11.75 26.75 11.75H22.75Z"
+            fill="#8B8E99"></path>
+          <path
+            d="M22.75 17.5C22.3358 17.5 22 17.8358 22 18.25C22 18.6642 22.3358 19 22.75 19H26.75C27.1642 19 27.5 18.6642 27.5 18.25C27.5 17.8358 27.1642 17.5 26.75 17.5H22.75Z"
+            fill="#8B8E99"></path>
+        </g>
+      </g>
+    </svg>
+    <span class="text-[12px] font-medium text-[#8B8E99]">{% trans 'Katalog' %}</span>
+
+  </a>
+  <a href="{% url 'savat' %}" class="w-[85px] h-[51px] flex flex-col items-center justify-center">
+    <svg data-v-2747b27c="" width="28" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg"
+      class="ui-icon ">
+      <g id="Icon">
+        <path id="Icon_2"
+          d="M9.5 7C9.5 4.5444 11.4295 2 14.5 2C17.5705 2 19.5 4.54439 19.5 7H24V22.25C24 24.3211 22.3211 26 20.25 26H8.75C6.67893 26 5 24.3211 5 22.25V7H9.5ZM11 7H18C18 5.25561 16.6295 3.5 14.5 3.5C12.3705 3.5 11 5.2556 11 7ZM9.5 8.5H6.5V22.25C6.5 23.4926 7.50736 24.5 8.75 24.5H20.25C21.4926 24.5 22.5 23.4926 22.5 22.25V8.5H19.5V11.5H18V8.5H11V11.5H9.5V8.5Z"
+          fill="#8B8E99"></path>
+      </g>
+    </svg>
+    <span class="text-[12px] font-medium text-[#8B8E99]">{% trans 'Savat' %}</span>
+  </a>
+  <a href="https://www.uzumtezkor.uz/uz?is-webview=true"
+    class="w-[85px] h-[51px] flex flex-col items-center justify-center">
+    <img class="w-[30px] h-[30px] object-cover" src="https://static.uzum.uz/tezkor/tezkor_burger_icon.png" alt="burger">
+    <span class="text-[12px] font-medium text-[#8B8E99]">Tezkor</span>
+  </a>
+  <a href="{% url 'profile' %}" class="w-[85px] h-[51px] flex flex-col items-center justify-center">
+    <svg data-v-2747b27c="" width="28" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg"
+      class="ui-icon ">
+      <g id="Icon">
+        <g id="Icon_2">
+          <path
+            d="M14.5 3C11.4624 3 9 5.46243 9 8.5C9 11.5376 11.4624 14 14.5 14C17.5376 14 20 11.5376 20 8.5C20 5.46243 17.5376 3 14.5 3ZM10.5 8.5C10.5 6.29086 12.2909 4.5 14.5 4.5C16.7091 4.5 18.5 6.29086 18.5 8.5C18.5 10.7091 16.7091 12.5 14.5 12.5C12.2909 12.5 10.5 10.7091 10.5 8.5Z"
+            fill="#8B8E99"></path>
+          <path
+            d="M14.5025 15C9.16883 15 4.5 19.0011 4.5 24C4.5 25.1046 5.39543 26 6.5 26H22.5C23.6046 26 24.5 25.1046 24.5 24C24.5 19.0057 19.8369 15 14.5025 15ZM6 24C6 19.9911 9.82583 16.5 14.5025 16.5C19.1783 16.5 23 19.9943 23 24C23 24.2761 22.7761 24.5 22.5 24.5H6.5C6.22386 24.5 6 24.2761 6 24Z"
+            fill="#8B8E99"></path>
+        </g>
+      </g>
+    </svg>
+    <span class="text-[12px] font-medium text-[#8B8E99]">{% trans 'Kabinet' %}</span>
+  </a>
+</div>
+<nav class="bg-[#f1f3f5] py-2 text-sm text-gray-700 font-medium relative z-50 hidden md:block sm:block">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+    <div class="flex items-center space-x-6">
+
+      <div id="cityTrigger" class="flex items-center space-x-1 cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-700" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 11c1.104 0 2-.896 2-2s-.896-2-2-2-2 .896-2 2 .896 2 2 2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+        </svg>
+        <span id="currentCity" class="text-black">{% trans 'Toshkent' %}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1 text-gray-600" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+
+      <a href="{% url 'punkt' %}" class="hover:text-gray-900 text-gray-500">{% trans 'Topshirish punktlari' %}</a>
+    </div>
+
+    <div class="yoq  flex items-center space-x-5">
+      <a href="{% url 'sotuvchi_bolish' %}" class="text-indigo-600">{% trans 'Sotuvchi bo‘lish' %}</a>
+      <a href="{% url 'punkt' %}" class="text-indigo-600">{% trans 'Topshirish punktini ochish' %}</a>
+      <a href="{% url 'savol' %}" class="hover:text-gray-900 text-gray-500">{% trans 'Savol-javob' %}</a>
+      <a href="{% url 'profile' %}" class="hover:text-gray-900 text-gray-500">{% trans 'Buyurtmalarim' %}</a>
+
+
+
+      <form id="languageForm" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="language" id="languageInput">
+      </form>
+
+      <div class="relative" id="languageDropdown">
+        <button onclick="toggleDropdown()" type="button"
+          class="flex items-center gap-2 cursor-pointer select-none focus:outline-none">
+          <img id="flagIcon" src="https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Uzbekistan.svg" alt="UZ"
+            class="w-5 h-5 rounded-full object-cover" />
+          <span id="langText" class="text-black font-medium text-sm">O'zbekcha</span>
+          <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div id="langMenu" class="hidden absolute right-0 mt-1 w-32 bg-white border rounded shadow z-20">
+          <div onclick="selectLang('ru')" class="px-3 py-1.5 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+            <img src="https://upload.wikimedia.org/wikipedia/en/f/f3/Flag_of_Russia.svg" alt="RU"
+              class="w-5 h-5 rounded-full object-cover" />
+            <span class="text-sm">Русский</span>
+          </div>
+          <div onclick="selectLang('uz')" class="px-3 py-1.5 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Uzbekistan.svg" alt="UZ"
+              class="w-5 h-5 rounded-full object-cover" />
+            <span class="text-sm">O'zbekcha</span>
+          </div>
+          <div onclick="selectLang('en')" class="px-3 py-1.5 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="EN"
+              class="w-5 h-5 rounded-full object-cover" />
+            <span class="text-sm">English</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</nav>
+<header class="bg-white border-b border-gray-200">
+  <div class="container mx-auto px-4 py-4">
+    <div class="flex items-center justify-between">
+      <a href="{% url 'home' %}" class="flex items-center">
+        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 0 350 103"
+          preserveAspectRatio="xMidYMid meet">
+          <g fill="#ffffff">
+            <path
+              d="M0 51.50 l0 -51.50 175 0 175 0 0 51.50 0 51.50 -175 0 -175 0 0 -51.50z m30.55 29.95 c1.85 -2 1.85 -3 -0.10 -4.90 -2.80 -2.80 -6.70 -1.45 -6.70 2.35 0 3.90 4.10 5.45 6.80 2.55z m33.45 0.50 c1.75 -1.45 1.75 -4.65 0 -6 -1.90 -1.40 -3.85 -1.20 -5.55 0.60 -1.80 1.90 -1.80 2.75 -0.10 4.85 1.60 1.90 3.75 2.10 5.65 0.55z m81.70 -3.45 c1.50 -0.60 3 -1.35 3.30 -1.75 0.35 -0.45 1.45 -0.75 2.55 -0.75 1.75 0 1.95 0.15 1.95 1.25 0 1.20 0.10 1.25 3.50 1.25 l3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 0.80 -0.35 1 -1.80 1 -1 0 -2.40 -0.40 -3.10 -0.90 -4.45 -3.10 -9.75 -2.60 -14.25 1.40 -6.40 5.60 -6.50 14.45 -0.30 20.50 1.90 1.85 6.10 3.90 8.05 3.95 0.50 0.05 2.10 -0.40 3.60 -0.95z m71.45 0 c1.50 -0.55 3.10 -1.45 3.60 -2 0.55 -0.60 1.55 -1 2.60 -1 1.50 0 1.65 0.15 1.65 1.50 l0 1.50 3.50 0 3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 1.50 -2.65 1.30 -6.20 -0.50 -3.65 -1.85 -6 -1.90 -9.55 -0.25 -4.90 2.35 -8.20 7.25 -8.25 12.20 0 5.80 2.75 10.30 8 12.90 3.80 1.90 4.55 2 8.15 0.65z m90.80 -0.30 c3.25 -1.10 7.55 -4.80 9 -7.85 1.35 -2.75 1.35 -6.85 0.10 -9.60 -2.25 -4.85 -8.15 -8.70 -13.95 -9.10 -9.65 -0.70 -18.65 8.10 -16.65 16.20 0.85 3.25 3.20 6.40 6.30 8.45 4.85 3.25 9.40 3.80 15.20 1.90z m-194.40 -0.25 c3.40 -1.10 4.85 -1.95 6.85 -4.15 5.25 -5.70 3.50 -13.40 -3.65 -16.35 -2.50 -1.05 -2.75 -1.30 -2.75 -2.65 0 -1.15 0.40 -1.80 1.45 -2.55 0.85 -0.50 1.90 -1.75 2.45 -2.75 2.95 -5.40 0.95 -10.90 -5 -13.55 -2.40 -1.05 -3.50 -1.20 -11.25 -1.35 l-8.65 -0.20 0 22.05 0 22.05 9.45 0 c5.45 0 10.10 -0.25 11.10 -0.55z m81.45 -1.70 l0 -2.25 -6.25 0 -6.25 0 0 -2.15 c0 -1.85 0.65 -3.10 5.75 -10.75 l5.75 -8.60 -12 0 -12 0 0 2.25 0 2.25 6 0 6 0 0 1.45 c0 1.05 -1.85 4.15 -6.25 10.75 l-6.30 9.30 12.80 0 12.75 0 0 -2.25z m54.50 -5.70 c0 -8.25 0.30 -10 2.10 -11.90 0.95 -1 1.55 -1.15 5.40 -1.15 l4.35 0 1.30 -2.45 1.25 -2.50 -1.50 -0.50 c-0.85 -0.30 -1.95 -0.55 -2.50 -0.55 -1.35 0 -4.45 1.70 -5.85 3.20 -0.85 0.90 -1.75 1.30 -2.90 1.30 -1.55 0 -1.65 -0.10 -1.65 -1.75 l0 -1.80 -3.60 0.15 -3.65 0.15 -0.15 12.90 -0.10 12.85 3.75 0 3.75 0 0 -7.95z m28.50 -5.05 l0 -13 -3.50 0 -3.50 0 0 13 0 13 3.50 0 3.50 0 0 -13z m-236.95 2.95 c3.65 -0.30 10.75 -0.70 15.65 -0.85 5.95 -0.25 9.05 -0.55 9.15 -0.90 0.35 -1.10 -3.30 -1.15 -19.35 -0.10 -8.95 0.60 -17.10 0.90 -18.10 0.70 l-1.90 -0.35 0 -2.70 0 -2.70 2.15 -0.30 c8.05 -1.10 34.70 -4.25 35.90 -4.25 2.70 0 3.15 -1.05 5.45 -12.80 1.15 -6 2.15 -12.05 2.20 -13.40 0.05 -2.30 -0.05 -2.50 -1.45 -2.90 -0.80 -0.25 -12.65 -0.40 -26.25 -0.35 l-24.75 0.10 -1.60 -4.60 c-0.90 -2.60 -1.75 -4.80 -1.90 -5 -0.20 -0.15 -2.25 -0.40 -4.55 -0.50 -3.55 -0.10 -4.40 0 -5.25 0.75 -0.90 0.85 -0.90 0.85 0 1.50 0.50 0.35 2.65 0.70 4.80 0.80 l3.90 0.15 0.90 3 c0.45 1.65 2.90 9.80 5.40 18.10 4.65 15.55 5.15 18.10 3.85 21.20 -0.80 2.10 -0.60 2.80 1.40 4.55 1.85 1.60 3.70 1.70 14.35 0.85z m236.60 -27.55 c1.75 -2.05 1.70 -2.65 -0.35 -4.70 -2.10 -2.10 -3.25 -2.15 -5.55 -0.15 -2.20 1.95 -2.20 3.10 0 5.30 2.10 2.10 3.75 2 5.90 -0.45z" />
+            <path
+              d="M139.75 72.40 c-3.70 -2.90 -3.70 -10.40 0 -13.90 1.20 -1.10 1.75 -1.25 5.40 -1.25 4.45 0 5.75 0.55 7.40 3.10 1.20 1.75 1.30 7.50 0.20 9.65 -1.45 2.80 -2.95 3.50 -7.50 3.50 -3.45 0 -4.35 -0.15 -5.50 -1.10z" />
+            <path
+              d="M211.05 72.20 c-1.85 -1.55 -2.75 -4.45 -2.45 -8.10 0.45 -5 3.45 -7.35 9 -6.90 5.50 0.40 7.40 2.45 7.40 7.95 0 3.75 -0.75 5.70 -2.80 7.30 -1.10 0.85 -2.05 1.05 -5.50 1.05 -3.70 0 -4.30 -0.15 -5.65 -1.30z" />
+            <path
+              d="M297 72.70 c-2.10 -1.30 -3 -3.40 -3 -7 0 -3.80 1.20 -6.60 3.30 -7.70 2.15 -1.20 8.30 -1 10.05 0.30 4.15 3 4.25 11.25 0.20 14.15 -1.85 1.35 -8.55 1.50 -10.55 0.25z" />
+            <path
+              d="M101.10 66.45 l0.15 -7.20 4.65 0.05 c7.50 0.15 9.10 1.35 9.10 6.95 0 1.85 -0.25 3.75 -0.55 4.35 -0.85 1.55 -3.70 2.45 -8.80 2.75 l-4.70 0.30 0.15 -7.20z" />
+            <path
+              d="M101.25 52.40 c-0.15 -0.40 -0.20 -3.40 -0.15 -6.65 0.15 -6.95 0 -6.75 5.55 -5.75 3 0.55 3.55 0.80 4.40 2.20 1.80 2.95 0.95 8.45 -1.60 9.80 -0.55 0.30 -2.55 0.70 -4.45 0.85 -2.75 0.25 -3.55 0.15 -3.75 -0.45z" />
+            <path
+              d="M27.50 54.45 c-0.55 -2.05 -1.35 -4.75 -1.75 -6.05 -0.40 -1.30 -0.75 -3 -0.75 -3.85 0 -0.80 -0.20 -1.55 -0.40 -1.65 -0.65 -0.25 -3.10 -8.60 -3.10 -10.60 l0 -1.80 24 0 24 0 0 1.60 c0 2.20 -1.65 10.60 -2.10 10.80 -0.20 0.10 -0.40 1.10 -0.40 2.20 0 1.55 -0.95 8.20 -1.25 8.75 -0.20 0.45 -25.35 3.50 -32.85 4 l-4.30 0.30 -1.10 -3.70z" />
+          </g>
+          <g fill="#00bf63">
+            <path
+              d="M25.50 84.60 c-1.80 -0.80 -2.90 -1.95 -3.50 -3.70 -0.55 -1.55 -0.55 -2.20 0 -3.85 1.40 -4.25 6.70 -5.25 10.05 -1.95 2.90 2.90 1.50 8.30 -2.45 9.40 -2.10 0.55 -3 0.60 -4.10 0.10z" />
+            <path
+              d="M59 84.65 c-0.40 -0.15 -1.35 -1 -2.10 -1.85 -2.70 -3.05 -1.45 -8.05 2.35 -9.30 3.40 -1.10 6.70 0.40 7.75 3.50 0.80 2.45 0.05 5.25 -1.75 6.65 -1.25 0.90 -5 1.55 -6.25 1z" />
+            <path
+              d="M137.15 79.95 c-10.30 -3.95 -12.75 -19.05 -4.35 -26.45 4.75 -4.15 12.45 -4.75 17.30 -1.40 1.65 1.15 1.90 1.15 1.90 -0.10 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.55 -5.10 -0.15 c-5 -0.15 -5.15 -0.20 -5 -1.25 0.20 -1.30 -0.50 -1.50 -1.40 -0.40 -0.95 1.15 -5.85 2.75 -8.40 2.70 -1.30 0 -3.50 -0.45 -4.95 -1z m12.05 -9 c3.80 -3 3.70 -8.60 -0.20 -11.30 -0.65 -0.45 -2.20 -0.80 -3.80 -0.85 -2.25 0 -2.90 0.20 -4.10 1.35 -3.20 3.05 -3.20 7.90 -0.05 10.55 2 1.70 6.15 1.85 8.15 0.25z" />
+            <path
+              d="M207.50 79.35 c-3.55 -1.75 -6.45 -5 -7.45 -8.35 -0.90 -3.05 -0.70 -9.90 0.40 -12.30 3.50 -7.65 12.50 -10.95 19.85 -7.20 1.60 0.80 3 1.50 3.10 1.50 0.05 0 0.10 -0.45 0.10 -1 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.50 -5 0 -5 0 0 -1.60 0 -1.55 -1.20 1.10 c-1.70 1.60 -5.95 3.05 -8.95 3.05 -1.95 0 -3.45 -0.40 -5.85 -1.65z m13.20 -8.40 c3.75 -2.95 3.70 -8.60 -0.15 -11.30 -1.70 -1.15 -5.70 -1.10 -7.40 0.15 -3.55 2.60 -4 7.45 -0.90 10.55 1.45 1.45 1.95 1.65 4.40 1.65 2 0 3.05 -0.25 4.05 -1.05z" />
+            <path
+              d="M296.35 80.25 c-5.45 -1.55 -10.15 -6.10 -11.40 -10.95 -1.85 -7.30 1.70 -14.30 9 -17.75 2.50 -1.15 3.40 -1.30 8.30 -1.30 5 0 5.75 0.15 8.30 1.35 3.35 1.65 6.70 4.90 8 7.65 1.35 2.95 1.30 9.70 -0.10 12.60 -1.45 3 -5.75 6.75 -9 7.85 -3.50 1.20 -10 1.45 -13.10 0.55z m9.85 -9.45 c1.90 -1.40 3 -4.30 2.60 -6.60 -1.15 -6.10 -9.55 -7.55 -12.35 -2.10 -1.75 3.40 -0.85 7.30 2.05 9.10 1.95 1.20 5.85 1.05 7.70 -0.40z" />
+            <path
+              d="M91.50 56.45 l0 -23.50 10.15 0.15 c9.35 0.15 10.30 0.25 12.75 1.35 4.85 2.20 7 6.05 6.40 11.75 -0.35 3.40 -1.75 6.20 -3.80 7.55 l-1.45 1 2.85 1.30 c4.70 2.10 6.60 5.20 6.60 10.70 0 3.75 -0.85 6.10 -3.10 8.55 -3.80 4.15 -6.15 4.70 -19.45 4.70 l-10.95 0 0 -23.55z m19.30 14.30 c1.95 -0.80 2.70 -2.05 2.70 -4.50 0 -3.65 -2.10 -5.15 -7.50 -5.40 l-3.25 -0.10 -0.15 5.70 -0.15 5.70 3.35 -0.35 c1.85 -0.20 4.05 -0.65 5 -1.05z m-2.70 -20.30 c1.05 -0.55 2.40 -3 2.40 -4.30 0 -0.50 -0.45 -1.60 -0.95 -2.45 -0.75 -1.25 -1.45 -1.65 -3.60 -2.10 -1.50 -0.25 -2.85 -0.40 -3.05 -0.25 -0.50 0.25 -0.50 9.35 -0.05 9.85 0.45 0.40 4 -0.10 5.25 -0.75z" />
+            <path
+              d="M166.50 79.65 c0 -0.25 3.15 -5.05 6.95 -10.75 l6.95 -10.40 -5.95 0 -5.95 0 0 -3.75 0 -3.75 14.50 0 14.50 0 -6.55 9.85 c-3.65 5.40 -6.70 10.25 -6.85 10.80 -0.20 0.85 0.15 0.90 5.45 0.85 3.15 -0.05 6 -0.05 6.35 -0.05 0.40 0.05 0.60 1.15 0.60 3.80 l0 3.75 -15 0 c-8.25 0 -15 -0.15 -15 -0.35z" />
+            <path
+              d="M240.60 65.65 l0.15 -14.40 5.15 -0.15 5.10 -0.15 0 1.90 0 1.85 1.65 -1.55 c2.35 -2.25 4.45 -3.15 7.35 -3.15 2.75 0 6 1.10 6 2.05 0 0.35 -0.80 2.25 -1.75 4.25 -1.65 3.45 -2.75 4.40 -3.50 3.20 -0.15 -0.25 -1.70 -0.50 -3.45 -0.50 -2.60 0 -3.30 0.20 -4.20 1.15 -1.80 1.90 -2.10 3.65 -2.10 11.90 l0 7.95 -5.25 0 -5.25 0 0.10 -14.35z" />
+            <path
+              d="M269.20 79.20 c0.15 -0.45 0.30 -6.95 0.30 -14.50 l0 -13.70 5 0 5 0 0 14.50 0 14.50 -5.30 0 c-4.65 0 -5.25 -0.10 -5 -0.80z" />
+            <path
+              d="M25.10 69.05 c-2.10 -1.80 -2.55 -4.15 -1.35 -7.50 l0.90 -2.45 -4.60 -15.45 c-2.55 -8.45 -5.05 -16.75 -5.50 -18.40 l-0.90 -3 -3.70 -0.15 c-4.70 -0.15 -5.95 -0.75 -5.95 -2.85 0 -2.90 1.15 -3.35 7.65 -3.15 3.20 0.05 5.90 0.30 6.10 0.45 0.15 0.20 1 2.40 1.90 4.95 l1.60 4.60 24.50 -0.05 c13.50 -0.05 25.25 0.05 26.15 0.25 3.20 0.65 3.20 0.35 -0.50 19.65 -2.20 11.50 -2.65 12.55 -5.35 12.55 -1.20 0 -27.85 3.15 -35.90 4.25 -1.85 0.25 -2.15 0.50 -2.15 1.50 0 0.95 0.35 1.25 1.65 1.50 0.85 0.15 8.25 -0.15 16.35 -0.75 17.30 -1.20 20.15 -1.20 21.65 0.05 1.05 0.85 1.05 0.95 0.35 2.30 l-0.80 1.40 -8.95 0.35 c-4.95 0.15 -12.05 0.55 -15.70 0.85 -3.70 0.30 -8.80 0.55 -11.25 0.55 -4.25 -0.05 -4.65 -0.15 -6.20 -1.45z m9.80 -12.85 l2.60 -0.35 0 -5.55 0 -5.55 -5.50 0 c-4.70 0 -5.45 0.10 -5.20 0.75 0.15 0.40 0.55 1.55 0.80 2.50 0.25 0.95 0.90 3.25 1.45 5.15 1.10 3.70 0.90 3.60 5.85 3.05z m10.15 -1.20 c2.30 -0.30 4.95 -0.65 5.85 -0.80 l1.60 -0.25 0 -4.60 0 -4.60 -6.10 0 -6.10 0.05 -0.10 5.35 c-0.05 2.95 0.05 5.35 0.25 5.35 0.20 0 2.30 -0.25 4.60 -0.50z m15.70 -2 c1.90 -0.30 3.50 -0.60 3.50 -0.65 0.15 -0.20 1.25 -6.75 1.25 -7.15 0 -0.45 -10 -0.65 -10 -0.20 -0.40 8.25 -0.35 9 0.70 8.75 0.60 -0.15 2.60 -0.50 4.55 -0.75z m-23.25 -15.95 l0 -4.80 -7.30 -0.05 c-6.35 0 -7.25 0.10 -7.05 0.75 1.85 6.45 2.65 8.55 3.30 8.70 0.45 0.10 3.10 0.20 5.95 0.20 l5.10 0 0 -4.80z m15 0 l0 -4.80 -6.15 -0.05 -6.15 -0.05 -0.05 4.90 0 4.90 6.20 -0.05 6.15 -0.05 0 -4.80z m11.80 4.65 l2 -0.30 0.60 -3.55 c0.35 -2 0.75 -4.05 0.90 -4.65 0.25 -1 0.10 -1.05 -6.15 -1.05 l-6.40 0 0 4.90 -0.05 4.85 3.55 0.05 c1.90 0 4.40 -0.15 5.55 -0.25z" />
+            <path
+              d="M270.25 42.85 c-1.55 -1.55 -1.75 -2.05 -1.75 -4.20 0 -2.05 0.25 -2.70 1.40 -3.80 2.90 -2.75 6.90 -2.65 9.30 0.20 1.85 2.15 1.80 5.15 -0.10 7.40 -1.25 1.50 -1.75 1.75 -4.25 1.95 -2.70 0.20 -2.90 0.15 -4.60 -1.55z" />
+          </g>
+        </svg>
+      </a>
+      <div class="flex-1 max-w-2xl mx-8">
+        <form method="get" action="{% url 'home' %}">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i
+                class="bi bi-search text-gray-400 text-lg"></i></div><input  type="text" name="q" value="{{ query }}"
+              placeholder="{% trans 'Mahsulotlar va turkumlar izlash' %}"
+              class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm">
+          </div>
+        </form>
+      </div>
+      <div class="flex items-center space-x-4">
+        {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="flex items-center space-x-6">
+          <div class="flex items-center cursor-pointer hover:text-indigo-600 transition-colors">
+            <div class="w-8 h-8 flex items-center justify-center"><i
+                class="bi bi-person-fill text-xl text-indigo-600"></i>
+            </div>
+            <span class="text-gray-700 font-medium">{{ user.username }}</span>
+          </div>
+        </a>
+        {% else %}
+        <a href="{% url 'register' %}" class="flex items-center gap-1 text-gray-800 cursor-pointer">
+          <div class="w-8 h-8 flex items-center justify-center"><i
+              class="bi bi-person-fill text-xl text-indigo-600"></i>
+          </div>
+          <span class="cursor-pointer">{% trans 'Kirish' %}</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'saralangan' %}">
+          <i class="bi bi-heart text-[#1f2026] hover:text-red-600 text-xl"></i>
+        </a>
+        <a href="{% url 'savat' %}" class="relative cursor-pointer hover:text-indigo-600 transition-colors">
+          <div class="w-8 h-8 flex items-center justify-center"><i class="bi bi-cart2 text-xl"></i></div>
+          <div id="total-wrapper"
+            class="w-[18px] h-[18px] rounded-full bg-indigo-600 flex items-center justify-center bg-[#7000FF] hidden absolute -top-1 -right-1">
+            <span class="text-white text-[14px] total-count">0</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<div id="cityModal" class="hidden fixed  inset-0 z-50 bg-black/50 flex w-full  items-start justify-center">
+  <div class="bg-white mt-24 h-[600px] w-[728px] pl-[20px] pr-[20px]  overflow-y-auto rounded-xl shadow-xl">
+
+    <div class="flex justify-between sticky top-0 z-50 items-center p-4 bg-white border-b">
+      <h2 class="text-lg font-semibold  font-['Inter'] semibold text=[22px]">{% trans 'Shaharni tanlang' %}</h2>
+      <button id="closeCityModal" class="text-gray-500 text-xl hover:text-black">
+        <svg data-v-6de7c6fa="" width="28" height="28" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg" class="ui-icon ">
+          <rect width="24" height="24" rx="12" fill="#DFE0E2"></rect>
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M8.28033 7.21967C7.98744 6.92678 7.51256 6.92678 7.21967 7.21967C6.92678 7.51256 6.92678 7.98744 7.21967 8.28033L10.9393 12L7.21967 15.7197C6.92678 16.0126 6.92678 16.4874 7.21967 16.7803C7.51256 17.0732 7.98744 17.0732 8.28033 16.7803L12 13.0607L15.7197 16.7803C16.0126 17.0732 16.4874 17.0732 16.7803 16.7803C17.0732 16.4874 17.0732 16.0126 16.7803 15.7197L13.0607 12L16.7803 8.28033C17.0732 7.98744 17.0732 7.51256 16.7803 7.21967C16.4874 6.92678 16.0126 6.92678 15.7197 7.21967L12 10.9393L8.28033 7.21967Z"
+            fill="#4E5155"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-4 py-2 sticky top-[60px] bg-white z-49">
+
+      <input type="text" id="citySearch" placeholder="Shaharni topish"
+        class="w-full px-4 py-2 bg-gray-100 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-violet-500" />
+
+    </div>
+
+    <ul id="cityList" class="divide-y">
+
+
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Andijon</span><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Avval</span><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Ayvalik</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Babalakota</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Baliqchi</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Balta</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bardanko'l</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Baynalmilal</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bekat</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bekobod</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer"><span>Bekobod
+          (Bog'dod tumani)</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg></li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Beruni</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer"><span>Beruniy
+          (Qiyichirchig tumani)</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg></li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Beshariq</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Beshkapa</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Beshkent</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Beshrabod</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bo'jay</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bo'ka</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bo'rbaliq</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      <li class="city-item flex justify-between items-center px-4 py-3 hover:bg-gray-100 cursor-pointer">
+        <span>Bo'ston</span><svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+
+    </ul>
+
+  </div>
+</div>
+<div class="hidden md:block sm:block">
+  <div class="w-[1240px] flex items-center text-[14px] mx-auto mt-[5px]">
+    <a class="flex items-center gap-[5px]" href="{% url 'narsalar_list' 'elektronika' %}"><img
+        src="https://static.uzum.uz/fast_categories/Topsales.png" alt="logo" width="24" height="24">                                                 {% trans 'Kategoriyalar' %}
+    </a>
+    <a class="elektronika ml-[20px] text-[#999] pb-1" href="{% url 'narsalar_list' 'elektronika' %}">                                                                   {% trans 'Elektronika' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'maishiytexnika' %}" class="elektronika ml-[20px] text-[#999] pb-1 " href="#">                                                          {% trans 'Maishiy texnika' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'kiyim' %}" class="elektronika ml-[20px] text-[#999] pb-1 " href="#">                                                           {% trans 'Kiyim' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'poyabzallar' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">                                                          {% trans 'Poyabzallar' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'aksessuarlar' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">                                                             {% trans 'Aksessuarlar' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'gozallikvaparvarish' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">
+      {% trans "Go'zallik va parvarish" %}
+    </a>
+    <a href="{% url 'narsalar_list' 'salomatlik' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">                                                             {% trans 'Salomatlik' %}
+    </a>
+    <a href="{% url 'narsalar_list' 'uyrozgorbuyumlari' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">                                                              {% trans "Uy ro'zg'or buyumlari" %}
+    </a>
+    <a href="{% url 'narsalar_list' 'qurilishvatamirlash' %}" class="elektronika ml-[20px] text-[#999] pb-1" href="#">
+      {% trans "Qurilish va ta'mirlash" %}
+    </a>
+    <a class=" ml-[20px] text-[#999] pb-1 hover:text-[#000]" href="#"> {% trans 'Yana' %} <i
+        class="fa-solid fa-chevron-down"></i></a></a>
+  </div>
+
+</div>
+
+<script>
+
+  document.getElementById('searchFormNav').addEventListener('submit', function (e) {
+    e.preventDefault(); // Sahifani yangilashni to‘xtatadi
+  });
+
+  document.getElementById('searchInputNav').addEventListener('input', function () {
+    let query = this.value.trim();
+    if (query.length > 0) {
+      fetch(`/search_detail/?q=${encodeURIComponent(query)}`, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      })
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('carouselSection').style.display = 'none';
+          document.getElementById('originalContent').style.display = 'none';
+
+          let html = '';
+          if (data.results.length > 0) {
+            html += `<section class="py-12 bg-gray-50">
+                            <div class="container mx-auto px-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">`;
+
+            data.results.forEach(narsa => {
+              html += `
+                    <div data-id="${narsa.id}" class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100 hover:border-indigo-200">
+                        <div class="relative overflow-hidden">
+                            <a href="/detail/${narsa.id}">
+                                <img alt="img" class="w-full h-68 object-cover object-top group-hover:scale-105 transition-transform duration-300" src="${narsa.img}">
+                            </a>
+                            <div class="absolute top-3 left-3">
+                                ${narsa.original ? `<span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Original</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 style="text-decoration: line-through;" class="font-semibold text-gray-500 mb-2">${narsa.skid_narhi} so'm</h3>
+                            <h3 class="font-semibold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">${narsa.asl_narhi} so'm</h3>
+                            <div class="flex items-center mb-3">
+                                <span>${narsa.tavsifi}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500 ml-2">${narsa.sharhlar} sharhlar</span>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+            html += `</div></div></section>`;
+          } else {
+            html = '<p class="text-center text-gray-500">Natija topilmadi.</p>';
+          }
+
+          document.getElementById('searchResults').innerHTML = html;
+        });
+    } else {
+      document.getElementById('carouselSection').style.display = 'block';
+      document.getElementById('originalContent').style.display = 'block';
+      document.getElementById('searchResults').innerHTML = '';
+    }
+  });
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".cart-btn");
+    const totalWrapper = document.getElementById("total-wrapper");
+    const totalCountEl = totalWrapper.querySelector(".total-count");
+
+    // Boshlang'ich qiymatni o'qiymiz va int ga o'tkazamiz
+    let totalCount = parseInt(totalCountEl.textContent) || 0;
+
+    function updateTotalDisplay() {
+      totalCountEl.textContent = totalCount;
+      if (totalCount > 0) {
+        totalWrapper.classList.remove("hidden");
+      } else {
+        totalWrapper.classList.add("hidden");
+      }
+    }
+
+    buttons.forEach(btn => {
+      const icon = btn.querySelector(".icon");
+
+      btn.addEventListener("click", () => {
+        if (!icon.classList.contains("bi-check2")) {
+          // Cart → Check
+          btn.classList.remove("bg-indigo-600", "hover:bg-indigo-700");
+          btn.classList.add("bg-green-600", "hover:bg-green-700");
+
+          icon.style.transition = "transform 0.5s";
+          icon.style.transform = "rotateY(90deg)";
+
+          setTimeout(() => {
+            icon.classList.remove("bi-cart2");
+            icon.classList.add("bi-check2");
+            icon.style.transform = "rotateY(0deg)";
+          }, 250);
+
+          // totalCount oshirish
+          totalCount++;
+          updateTotalDisplay();
+
+        } else {
+          // Check → Cart
+          btn.classList.remove("bg-green-600", "hover:bg-green-700");
+          btn.classList.add("bg-indigo-600", "hover:bg-indigo-700");
+
+          icon.style.transition = "transform 0.5s";
+          icon.style.transform = "rotateY(90deg)";
+
+          setTimeout(() => {
+            icon.classList.remove("bi-check2");
+            icon.classList.add("bi-cart2");
+            icon.style.transform = "rotateY(0deg)";
+          }, 250);
+
+          // totalCount kamaytirish
+          totalCount = Math.max(0, totalCount - 1);
+          updateTotalDisplay();
+        }
+      });
+    });
+
+    updateTotalDisplay(); // Boshlang'ich holatni o'rnatish
+  });
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('cityTrigger');
+    const trigger2 = document.getElementById('cityTrigger2');
+    const modal = document.getElementById('cityModal');
+    const closeBtn = document.getElementById('closeCityModal');
+    const citySpan = document.getElementById('currentCity');
+
+    trigger.addEventListener('click', () => modal.classList.remove('hidden'));
+    trigger2.addEventListener('click', () => modal.classList.remove('hidden'));
+
+
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+
+    document.querySelectorAll('.city-item').forEach(item => {
+      item.addEventListener('click', () => {
+        citySpan.textContent = item.textContent.trim();
+        modal.classList.add('hidden');
+      });
+    });
+  });
+
+  function rasmiy_open() {
+    document.getElementById("rasmiy").classList.toggle("hidden");
+  }
+</script>
+
+<script>
+  // Tillar haqida ma'lumot
+  const languages = {
+    'uz': {
+      name: "O'zbekcha",
+      flag: "https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Uzbekistan.svg"
+    },
+    'ru': {
+      name: "Русский",
+      flag: "https://upload.wikimedia.org/wikipedia/en/f/f3/Flag_of_Russia.svg"
+    },
+    'en': {
+      name: "English",
+      flag: "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+    }
+  };
+
+  // Dropdown menyuni ochish/yopish
+  function toggleDropdown() {
+    const menu = document.getElementById("langMenu");
+    menu.classList.toggle("hidden");
+  }
+
+  // Tilni tanlash va formani yuborish
+  function selectLang(code) {
+    document.getElementById("languageInput").value = code;
+    localStorage.setItem("selectedLang", code); // localStorage'ga saqlash
+    document.getElementById("languageForm").submit();
+  }
+
+  // Sahifa yuklanganda flag va matnni to‘g‘rilash
+  document.addEventListener("DOMContentLoaded", function () {
+    const savedLang = localStorage.getItem("selectedLang") || "{{ LANGUAGE_CODE }}";
+
+    if (languages[savedLang]) {
+      document.getElementById("flagIcon").src = languages[savedLang].flag;
+      document.getElementById("langText").innerText = languages[savedLang].name;
+    }
+  });
+
+  // Tashqariga bosilsa dropdown yopilsin
+  document.addEventListener("click", function (e) {
+    const dropdown = document.getElementById("languageDropdown");
+    const menu = document.getElementById("langMenu");
+    if (!dropdown.contains(e.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+</script>
